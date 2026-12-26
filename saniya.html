@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Saniya ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(circle at top, #263b66, #080d20 75%);
+  color: white;
+  text-align: center;
+  font-family: Georgia, serif;
+}
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  padding: 35px 15px 45px;
+}
+
+.top {
+  color: #ffd77a;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+h1 {
+  margin-top: 20px;
+  font-size: clamp(38px, 9vw, 58px);
+  color: #ffd77a;
+  text-shadow: 0 0 20px gold;
+  animation: glow 2s infinite alternate;
+}
+
+.name {
+  font-size: clamp(48px, 12vw, 80px);
+  color: #fff0bc;
+  text-shadow: 0 0 20px #e9ae47;
+  animation: float 3s infinite ease-in-out;
+}
+
+@keyframes glow {
+  to {
+    text-shadow: 0 0 35px gold, 0 0 60px orange;
+  }
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+.photo-frame {
+  width: min(85%, 340px);
+  margin: 25px auto;
+  padding: 8px;
+  border: 3px solid #e8bd64;
+  border-radius: 180px 180px 35px 35px;
+  box-shadow: 0 0 25px gold, 0 0 55px #bd853c;
+  animation: shine 3s infinite alternate;
+}
+
+@keyframes shine {
+  to {
+    box-shadow: 0 0 40px gold, 0 0 75px #e8bd64;
+  }
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: 410px;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: 170px 170px 28px 28px;
+}
+
+h2 {
+  color: #ffe1a0;
+  margin: 15px 0;
+  font-size: 25px;
+}
+
+.message {
+  max-width: 450px;
+  margin: 20px auto;
+  line-height: 1.9;
+  font-size: 17px;
+  color: #f8e9cf;
+}
+
+button {
+  margin-top: 15px;
+  padding: 15px 28px;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(45deg, #b77a24, #ffe39a);
+  color: #20150a;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 20px #dba747;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 35px gold;
+}
+
+#surprise {
+  display: none;
+  max-width: 450px;
+  margin: 25px auto;
+  color: #ffe4a0;
+  font-size: 21px;
+  line-height: 1.9;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.heart {
+  position: fixed;
+  bottom: -35px;
+  animation: rise 7s linear forwards;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.signature {
+  color: #ffd77a;
+  margin-top: 35px;
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+.signature strong {
+  font-size: 24px;
+  color: #fff0bc;
+  text-shadow: 0 0 15px gold;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+  <div class="top">
+    ✦ A SPECIAL DAY FOR SOMEONE SPECIAL ✦
+  </div>
+
+  <h1>Happy Birthday</h1>
+
+  <div class="name">Saniya Di ❤️</div>
+
+  <div class="photo-frame">
+    <img src="saniya.webp" alt="My Beautiful Big Sister Saniya">
+  </div>
+
+  <h2>My Beautiful  Sisster 👑</h2>
+
+  <div class="message">
+    You are one of the most precious blessings
+    for us. ❤️<br><br>
+
+    You are not just my sister,
+    you are my happiness and my forever support.<br><br>
+
+    May Allah bless you with endless happiness,
+    good health, success and beautiful moments.<br><br>
+
+    Keep smiling always, Saniya di! 🌸
+  </div>
+
+  <button onclick="openSurprise()">
+    Open Your Surprise 🎁
+  </button>
+
+  <div id="surprise">
+    🎉 SURPRISE! 🎉<br><br>
+
+    Dear Saniya Di ❤️<br>
+
+    No matter how old we grow,
+    you will always be my favourite Sis.<br><br>
+
+    
+    Thank you for being such a wonderful sister.<br>
+
+    May all your dreams come true! ✨<br><br>
+
+    Allah bless u with all your dreams! 🫂
+  </div>
+
+  <div class="signature">
+    With lots of love, and happiness<br>
+    Forever your little brother,<br>
+    <strong>ASLAM 🫂</strong>
+  </div>
+
+</div>
+
+<script>
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.innerHTML = ["❤️","💖","💕","🌹","✨","💗"]
+    [Math.floor(Math.random() * 6)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (18 + Math.random() * 22) + "px";
+  heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 450);
+
+
+// Surprise button
+function openSurprise() {
+  document.getElementById("surprise").style.display = "block";
+
+  document.querySelector("button").innerHTML =
+    "Thaks for begin a best sister for us";
+
+  launchFireworks();
+
+  for (let i = 0; i < 40; i++) {
+    setTimeout(createHeart, i * 80);
+  }
+}
+
+
+// Fireworks animation
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+let particles = [];
+
+function launchFireworks() {
+  for (let n = 0; n < 7; n++) {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height * .55;
+
+    for (let i = 0; i < 55; i++) {
+      const angle = Math.PI * 2 * i / 55;
+      const speed = 2 + Math.random() * 5;
+
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 75,
+        color: ["#ffd700", "#ff69b4", "#ffffff", "#ff9d36"]
+          [Math.floor(Math.random() * 4)]
+      });
+    }
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += .04;
+    p.life--;
+
+    ctx.globalAlpha = Math.max(0, p.life / 75);
+    ctx.fillStyle = p.color;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  particles = particles.filter(p => p.life > 0);
+
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+setInterval(launchFireworks, 3000);
+
+</script>
+
+</body>
+</html>
